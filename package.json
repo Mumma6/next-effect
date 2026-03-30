@@ -1,0 +1,41 @@
+{
+  "name": "next-effect",
+  "private": true,
+  "description": "Production-oriented Next.js + Effect monorepo starter: typed boundaries, Better Auth, Drizzle, Neon Postgres, and pnpm workspaces.",
+  "keywords": [
+    "next-effect",
+    "nextjs",
+    "effect",
+    "effect-ts",
+    "typescript",
+    "monorepo",
+    "pnpm",
+    "starter",
+    "boilerplate",
+    "drizzle-orm",
+    "postgresql",
+    "neon",
+    "better-auth"
+  ],
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-language-service patch",
+    "typecheck": "pnpm --filter @repo/domain typecheck && pnpm --filter @repo/ui typecheck && pnpm --filter @repo/db typecheck && pnpm --filter @repo/api typecheck && pnpm --filter web typecheck",
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "start": "pnpm --filter web start",
+    "db:generate": "pnpm --filter @repo/db db:generate",
+    "db:migrate": "pnpm --filter @repo/db db:migrate",
+    "db:push": "pnpm --filter @repo/db db:push",
+    "db:studio": "pnpm --filter @repo/db db:studio",
+    "db:seed": "pnpm --filter @repo/db seed"
+  },
+  "devDependencies": {
+    "@effect/language-service": "^0.84.2",
+    "effect": "3.21.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
